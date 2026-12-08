@@ -1,5 +1,5 @@
 export const DEFAULT_SETTINGS = {
-  studioName: 'AURELIA INK STUDIO',
+  studioName: 'GOODFELLAS TATTOO STUDIO',
   tagline: 'ART THAT LIVES WITH YOU.',
   subTagline: 'Custom tattoos. Exceptional artistry. Personal stories turned into timeless ink.',
   address: '418 Mercer Street, Suite 3B, SoHo, New York, NY 10013',

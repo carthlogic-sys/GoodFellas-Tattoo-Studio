@@ -3515,6 +3515,13 @@ function AdminDashboardPage({
               />
               <input
                 type="text"
+                placeholder="Experience (e.g., 8 Years)"
+                value={artistForm.experience}
+                onChange={(e) => setArtistForm({ ...artistForm, experience: e.target.value })}
+                className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-3 text-sm text-[#F5F5F0]"
+              />
+              <input
+                type="text"
                 placeholder="Specialties (comma-separated)"
                 value={artistForm.specialties}
                 onChange={(e) => setArtistForm({ ...artistForm, specialties: e.target.value })}
