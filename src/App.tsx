@@ -340,19 +340,25 @@ export default function App() {
             onClick={() => navigateTo('home')}
             className="flex items-center gap-3 text-left group focus:outline-none"
           >
-            <div className="w-10 h-10 border border-[#C6A56B] flex items-center justify-center bg-[#171717] group-hover:bg-[#C6A56B] transition-colors">
-              <span className="font-display text-2xl text-[#C6A56B] group-hover:text-[#0A0A0A] leading-none">
-                A
-              </span>
-            </div>
-            <div>
-              <span className="font-display text-2xl sm:text-3xl tracking-wider text-[#F5F5F0] block leading-none">
-                {settings.studioName}
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-[#C6A56B] block mt-0.5">
-                Atelier & Custom Ink
-              </span>
-            </div>
+            {settings.logo ? (
+              <img src={settings.logo} alt={settings.studioName} className="h-12 w-auto max-w-[180px] object-contain" />
+            ) : (
+              <div className="w-10 h-10 border border-[#C6A56B] flex items-center justify-center bg-[#171717] group-hover:bg-[#C6A56B] transition-colors">
+                <span className="font-display text-2xl text-[#C6A56B] group-hover:text-[#0A0A0A] leading-none">
+                  A
+                </span>
+              </div>
+            )}
+            {(!settings.logo || settings.showBrandText !== false) && (
+              <div>
+                <span className="font-display text-2xl sm:text-3xl tracking-wider text-[#F5F5F0] block leading-none">
+                  {settings.studioName}
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.25em] text-[#C6A56B] block mt-0.5">
+                  Atelier & Custom Ink
+                </span>
+              </div>
+            )}
           </button>
 
           {/* Desktop Navigation Links */}
@@ -718,12 +724,18 @@ export default function App() {
             {/* Brand Column */}
             <div className="space-y-5">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 border border-[#C6A56B] flex items-center justify-center bg-[#171717]">
-                  <span className="font-display text-xl text-[#C6A56B]">A</span>
-                </div>
-                <span className="font-display text-2xl tracking-wider text-[#F5F5F0]">
-                  {settings.studioName}
-                </span>
+                {settings.logo ? (
+                  <img src={settings.logo} alt={settings.studioName} className="h-11 w-auto max-w-[180px] object-contain" />
+                ) : (
+                  <div className="w-9 h-9 border border-[#C6A56B] flex items-center justify-center bg-[#171717]">
+                    <span className="font-display text-xl text-[#C6A56B]">A</span>
+                  </div>
+                )}
+                {(!settings.logo || settings.showBrandText !== false) && (
+                  <span className="font-display text-2xl tracking-wider text-[#F5F5F0]">
+                    {settings.studioName}
+                  </span>
+                )}
               </div>
               <p className="text-sm text-[#A3A3A3] leading-relaxed">
                 An architectural sanctuary dedicated to bespoke tattooing, fine art craftsmanship, and uncompromising medical-grade hygiene.
@@ -3236,6 +3248,48 @@ function AdminDashboardPage({
     }
   };
 
+  // Upload logo: resized + stored as a data URL inside the settings document
+  const handleLogoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      triggerToast('Please choose an image file (PNG, JPG, SVG or WebP).', 'error');
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      triggerToast('Logo must be under 3MB.', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 480;
+        const maxH = 240;
+        const naturalW = img.width || maxW;
+        const naturalH = img.height || maxH;
+        const ratio = Math.min(maxW / naturalW, maxH / naturalH, 1);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(naturalW * ratio));
+        canvas.height = Math.max(1, Math.round(naturalH * ratio));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        let dataUrl = canvas.toDataURL('image/png');
+        if (dataUrl.length > 700000) dataUrl = canvas.toDataURL('image/webp', 0.85);
+        if (dataUrl.length > 900000) {
+          triggerToast('Logo is too detailed. Please use a simpler or smaller image.', 'error');
+          return;
+        }
+        setSettingsForm((prev) => ({ ...prev, logo: dataUrl }));
+        triggerToast('Logo loaded. Click "Save All Studio Settings" to publish it.');
+      };
+      img.onerror = () => triggerToast('Could not read that image.', 'error');
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
   // Save Studio Settings
   const handleSaveSettings = async (e) => {
     e.preventDefault();
@@ -3515,6 +3569,13 @@ function AdminDashboardPage({
               />
               <input
                 type="text"
+                placeholder="Experience (e.g., 8 Years)"
+                value={artistForm.experience}
+                onChange={(e) => setArtistForm({ ...artistForm, experience: e.target.value })}
+                className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-3 text-sm text-[#F5F5F0]"
+              />
+              <input
+                type="text"
                 placeholder="Specialties (comma-separated)"
                 value={artistForm.specialties}
                 onChange={(e) => setArtistForm({ ...artistForm, specialties: e.target.value })}
@@ -3785,6 +3846,44 @@ function AdminDashboardPage({
         {activeTab === 'settings' && (
           <form onSubmit={handleSaveSettings} className="bg-[#171717] border border-white/10 p-6 sm:p-10 space-y-6 max-w-4xl">
             <h3 className="font-display text-3xl text-[#F5F5F0]">STUDIO IDENTITY, CONTACT & LOCAL SEO</h3>
+            <div className="border border-white/10 bg-[#0A0A0A] p-5 space-y-4">
+              <label className="block text-xs uppercase tracking-wider text-[#A3A3A3]">Studio Logo</label>
+              <div className="flex flex-wrap items-center gap-5">
+                <div className="h-20 min-w-[120px] px-4 border border-white/15 bg-[#171717] flex items-center justify-center">
+                  {settingsForm.logo ? (
+                    <img src={settingsForm.logo} alt="Logo preview" className="max-h-16 w-auto object-contain" />
+                  ) : (
+                    <span className="text-xs text-[#A3A3A3]">No logo (default “A” mark)</span>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <label className="cursor-pointer bg-[#C6A56B] hover:bg-[#d6b77e] text-[#0A0A0A] font-bold text-xs uppercase tracking-widest px-5 py-3">
+                    Upload Logo
+                    <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
+                  </label>
+                  {settingsForm.logo && (
+                    <button
+                      type="button"
+                      onClick={() => setSettingsForm({ ...settingsForm, logo: '' })}
+                      className="border border-white/20 text-[#F5F5F0] hover:border-red-400 hover:text-red-400 text-xs uppercase tracking-widest px-5 py-3"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+              <label className="flex items-center gap-3 text-sm text-[#A3A3A3] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={settingsForm.showBrandText !== false}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, showBrandText: e.target.checked })}
+                />
+                Show studio name text beside the logo
+              </label>
+              <p className="text-xs text-[#A3A3A3]">
+                PNG with transparent background or SVG works best on the dark theme. Click “Save All Studio Settings” below to publish.
+              </p>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">Studio Brand Name</label>

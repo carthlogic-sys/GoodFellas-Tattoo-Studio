@@ -1,16 +1,18 @@
 export const DEFAULT_SETTINGS = {
-  studioName: 'GOODFELLAS TATTOO STUDIO',
+  studioName: 'AURELIA INK STUDIO',
+  logo: '',
+  showBrandText: true,
   tagline: 'ART THAT LIVES WITH YOU.',
   subTagline: 'Custom tattoos. Exceptional artistry. Personal stories turned into timeless ink.',
   address: '418 Mercer Street, Suite 3B, SoHo, New York, NY 10013',
   phone: '+1 (212) 555-0194',
   whatsapp: '12125550194',
-  email: 'concierge@goodfellastattoostudio.com',
+  email: 'concierge@aureliaink.com',
   hours: 'Tue – Sun: 11:00 AM – 8:00 PM | Mon: Private Appointments Only',
-  instagram: '@goodfellastattoostudio',
-  facebook: 'GoodFellasTattooStudio',
+  instagram: '@aureliaink.nyc',
+  facebook: 'AureliaInkStudioNYC',
   trustStatement: 'NYC Dept. of Health Certified • Single-Use Medical Grade Needles • Private Suites',
-  seoTitle: 'GoodFellas Tattoo Studio | Luxury Custom Tattoo Studio in SoHo, NYC',
+  seoTitle: 'Aurelia Ink Studio | Luxury Custom Tattoo Studio in SoHo, NYC',
   seoDescription: 'Premier luxury tattoo studio specializing in custom black & grey realism, fine line, Japanese Irezumi, and bespoke geometric tattoos.'
 };
 
