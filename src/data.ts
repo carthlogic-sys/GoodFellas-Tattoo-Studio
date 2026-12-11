@@ -12,7 +12,7 @@ export const DEFAULT_SETTINGS = {
   hours: 'Tue – Sun: 11:00 AM – 8:00 PM | Mon: Private Appointments Only',
   instagram: '@goodfellastattoo.nyc',
   facebook: 'GoodFellasTattooStudioNYC',
-  trustStatement: 'PH Dept. of Health Certified • Single-Use Medical Grade Needles • Private Suites',
+  trustStatement: 'Ph Dept. of Health Certified • Single-Use Medical Grade Needles • Private Suites',
   seoTitle: 'GoodFellas Tattoo Studio | Luxury Custom Tattoo Studio in Olongapo City, Zambales',
   seoDescription: 'Premier luxury tattoo studio specializing in custom black & grey realism, fine line, Japanese Irezumi, and bespoke geometric tattoos.'
 };
