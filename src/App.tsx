@@ -355,7 +355,7 @@ export default function App() {
                   {settings.studioName}
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#C6A56B] block mt-0.5">
-                  Atelier & Custom Ink
+                  {settings.brandSubtitle || 'Custom Tattoo Studio'}
                 </span>
               </div>
             )}
@@ -794,7 +794,7 @@ export default function App() {
 
             {/* Contact & Hours */}
             <div className="space-y-4 text-sm text-[#A3A3A3]">
-              <h4 className="font-display text-xl tracking-wider text-[#F5F5F0] mb-5">Visit The Atelier</h4>
+              <h4 className="font-display text-xl tracking-wider text-[#F5F5F0] mb-5">Visit The Studio</h4>
               <p className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#C6A56B] shrink-0 mt-1" />
                 <span>{settings.address}</span>
@@ -867,7 +867,7 @@ function HomePage({ settings, services, portfolio, artists, testimonials, naviga
             {/* Location & Trust Pill */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#171717]/90 border border-[#C6A56B]/40 text-xs uppercase tracking-[0.22em] text-[#C6A56B]">
               <MapPin className="w-3.5 h-3.5" />
-              <span>Olongapo City, Zambales • Private Appointment</span>
+              <span>{settings.shortLocation || 'By Appointment'} • Private Appointment Studio</span>
             </div>
 
             {/* Bold Display Headline */}
@@ -1129,7 +1129,7 @@ function HomePage({ settings, services, portfolio, artists, testimonials, naviga
           {/* Why Choose Us */}
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs uppercase tracking-[0.25em] text-[#C6A56B] block mb-3">
-              The Aurelia Standard
+              The {settings.studioName} Standard
             </span>
             <h2 className="font-display text-5xl sm:text-6xl text-[#F5F5F0]">
               WHY DISCERNING CLIENTS CHOOSE US
@@ -1216,7 +1216,7 @@ function HomePage({ settings, services, portfolio, artists, testimonials, naviga
                 {
                   step: '04',
                   title: 'Get Your Custom Tattoo',
-                  desc: 'Arrive at our SoHo sanctuary and experience a calm, sterile, unforgettable tattooing session.'
+                  desc: `Arrive at our ${settings.shortLocation || 'private'} studio and experience a calm, sterile, unforgettable tattooing session.`
                 }
               ].map((p) => (
                 <div key={p.step} className="relative bg-[#171717] border border-white/10 p-8">
@@ -1563,7 +1563,7 @@ function AboutPage({ settings, navigateTo }) {
               MORE THAN INK. IT'S YOUR STORY.
             </h1>
             <p className="text-base text-[#A3A3A3] leading-relaxed">
-              Founded in SoHo by fine artist and realism director Julian Vance, {settings.studioName} was conceived to bridge the gap between contemporary art galleries and luxury private tattoo ateliers.
+              Founded in {settings.shortLocation || 'our home city'} by fine artist and realism director Julian Vance, {settings.studioName} was conceived to bridge the gap between contemporary art galleries and luxury private tattoo ateliers.
             </p>
             <p className="text-base text-[#A3A3A3] leading-relaxed">
               We rejected the loud, rushed walk-in parlor model in favor of calm architectural spaces, unhurried artistic collaboration, and museum-level technical rigor.
@@ -1573,7 +1573,7 @@ function AboutPage({ settings, navigateTo }) {
             <div className="relative h-[460px] border border-white/15 overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?auto=format&fit=crop&w=1200&q=85"
-                alt="Aurelia Ink Studio Private Workspace"
+                alt={`${settings.studioName} Private Workspace`}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -1632,7 +1632,7 @@ function AboutPage({ settings, navigateTo }) {
               },
               {
                 title: 'Certified Bloodborne Specialists',
-                desc: 'Every resident artist maintains active NYC Dept. of Health licensing and annual pathogen certification.'
+                desc: 'Every resident artist maintains active health department licensing and annual pathogen certification.'
               }
             ].map((item, idx) => (
               <div key={idx} className="bg-[#0A0A0A] border border-white/10 p-6">
@@ -2036,7 +2036,7 @@ function ContactPage({ settings, db, appId, triggerToast, navigateTo }) {
         status: 'Unread',
         createdAt: new Date().toISOString()
       });
-      triggerToast('Welcome to the Aurelia Ink inner circle.');
+      triggerToast(`Welcome to the ${settings.studioName} inner circle.`);
       setNewsletterEmail('');
     } catch (err) {
       console.error(err);
@@ -2929,7 +2929,7 @@ function BookingPage({
                     required
                     value={formData.clientPhone}
                     onChange={(e) => setFormData({ ...formData, clientPhone: e.target.value })}
-                    placeholder="+1 (212) 555-0199"
+                    placeholder="+63 900 000 0000"
                     className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3.5 text-sm text-[#F5F5F0] focus:border-[#C6A56B] focus:outline-none"
                   />
                 </div>
@@ -3947,6 +3947,78 @@ function AdminDashboardPage({
                   onChange={(e) => setSettingsForm({ ...settingsForm, seoTitle: e.target.value })}
                   className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
                 />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">Brand Subtitle (under logo name)</label>
+                <input
+                  type="text"
+                  value={settingsForm.brandSubtitle || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, brandSubtitle: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">Short Location (e.g., Olongapo City, Zambales)</label>
+                <input
+                  type="text"
+                  value={settingsForm.shortLocation || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, shortLocation: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">Trust Statement (shown under hero)</label>
+                <input
+                  type="text"
+                  value={settingsForm.trustStatement || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, trustStatement: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">Sub-Tagline (hero description)</label>
+                <textarea
+                  rows={3}
+                  value={settingsForm.subTagline || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, subTagline: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                ></textarea>
+              </div>
+              <div className="">
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">WhatsApp Number (digits only, with country code)</label>
+                <input
+                  type="text"
+                  value={settingsForm.whatsapp || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, whatsapp: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                />
+              </div>
+              <div className="">
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">Instagram Handle</label>
+                <input
+                  type="text"
+                  value={settingsForm.instagram || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, instagram: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                />
+              </div>
+              <div className="">
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">Facebook Page</label>
+                <input
+                  type="text"
+                  value={settingsForm.facebook || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, facebook: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs uppercase tracking-wider text-[#A3A3A3] mb-2">SEO Meta Description</label>
+                <textarea
+                  rows={3}
+                  value={settingsForm.seoDescription || ''}
+                  onChange={(e) => setSettingsForm({ ...settingsForm, seoDescription: e.target.value })}
+                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-[#F5F5F0]"
+                ></textarea>
               </div>
             </div>
             <button type="submit" className="bg-[#C6A56B] hover:bg-[#d6b77e] text-[#0A0A0A] font-bold text-xs uppercase tracking-[0.2em] px-8 py-4">

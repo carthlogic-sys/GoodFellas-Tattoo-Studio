@@ -1,20 +1,21 @@
 export const DEFAULT_SETTINGS = {
-
   studioName: 'GoodFellas Tattoo Studio',
   logo: '',
   showBrandText: true,
+  brandSubtitle: 'Custom Tattoo Studio',
+  shortLocation: 'Olongapo City, Zambales',
   tagline: 'ART THAT LIVES WITH YOU.',
   subTagline: 'Custom tattoos. Exceptional artistry. Personal stories turned into timeless ink.',
-  address: '418 Mercer Street, Suite 3B, SoHo, Olongapo City, Zambales, 2200',
-  phone: '+1 (212) 555-0194',
-  whatsapp: '12125550194',
+  address: 'Olongapo City, Zambales 2200, Philippines',
+  phone: '+63 900 000 0000',
+  whatsapp: '639000000000',
   email: 'concierge@goodfellastattoo.com',
   hours: 'Tue – Sun: 11:00 AM – 8:00 PM | Mon: Private Appointments Only',
-  instagram: '@goodfellastattoo.nyc',
-  facebook: 'GoodFellasTattooStudioNYC',
-  trustStatement: 'Ph Dept. of Health Certified • Single-Use Medical Grade Needles • Private Suites',
-  seoTitle: 'GoodFellas Tattoo Studio | Luxury Custom Tattoo Studio in Olongapo City, Zambales',
-  seoDescription: 'Premier luxury tattoo studio specializing in custom black & grey realism, fine line, Japanese Irezumi, and bespoke geometric tattoos.'
+  instagram: '@goodfellastattoo',
+  facebook: 'GoodFellasTattooStudio',
+  trustStatement: 'PH Dept. of Health Certified • Single-Use Medical Grade Needles • Private Suites',
+  seoTitle: 'GoodFellas Tattoo Studio | Custom Tattoo Studio in Olongapo City, Zambales',
+  seoDescription: 'Custom tattoo studio in Olongapo City, Zambales specializing in black & grey realism, fine line, Japanese Irezumi, and bespoke geometric tattoos.'
 };
 
 export const DEFAULT_ARTISTS = [
@@ -293,7 +294,7 @@ export const DEFAULT_TESTIMONIALS = [
     service: 'Black & Grey Realism Sleeve',
     artistName: 'Julian Vance',
     rating: 5,
-    quote: 'Walking into Aurelia Ink feels like entering a private contemporary art gallery in Milan, not an intimidating street shop. Julian spent an hour refining the stencil to fit my anatomy perfectly. Hands down the finest studio in New York.',
+    quote: 'Walking into GoodFellas feels like entering a private contemporary art gallery in Milan, not an intimidating street shop. Julian spent an hour refining the stencil to fit my anatomy perfectly. Hands down the finest studio in Olongapo.',
     avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80',
     verified: true
   },
@@ -334,7 +335,7 @@ export const FAQS = [
   },
   {
     q: 'What hygiene and sterilization standards do you follow?',
-    a: 'Aurelia Ink operates above hospital-grade standards. Every needle cartridge, ink cap, barrier film, and grip wrap is 100% single-use, individually sterilized, and opened in front of you. All workstations undergo medical-grade EPA-registered disinfection between every client.'
+    a: 'GoodFellas Tattoo Studio operates above hospital-grade standards. Every needle cartridge, ink cap, barrier film, and grip wrap is 100% single-use, individually sterilized, and opened in front of you. All workstations undergo medical-grade EPA-registered disinfection between every client.'
   },
   {
     q: 'Can you cover up an old or faded tattoo?',
