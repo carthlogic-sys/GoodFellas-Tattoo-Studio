@@ -669,7 +669,7 @@ export default function App() {
       {/* ====================================================================
           FLOATING ACTION BUTTONS (WHATSAPP + STICKY BOOK NOW)
       ==================================================================== */}
-      <div className="fixed bottom-10 right-6 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-3">
+      <div className="fixed bottom-20 right-6 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-3">
         <a
           href={whatsappHref(
             settings.whatsapp,
@@ -861,7 +861,7 @@ export default function App() {
                 className="text-[#A3A3A3] hover:text-[#C6A56B] flex items-center gap-1.5"
               >
                 <Lock className="w-3.5 h-3.5" />
-                <span>Studio Admin Dashboard</span>
+                <span>Powered by <a href="https://carthlogic.digital/" target="_blank" rel="noopener noreferrer" className="hover:text-[#C6A56B] transition-colors">CarthLogic</a></span>
               </button>
             </div>
           </div>
