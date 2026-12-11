@@ -85,6 +85,33 @@ const socialUrl = (value = '', base) => {
   if (/^https?:\/\//i.test(v)) return v;
   return base + v.replace(/^@/, '').replace(/^\//, '');
 };
+// Read an image file, shrink it, and return a compact JPEG data URL (stored directly in Firestore)
+const fileToResizedDataUrl = (file, maxW = 800, maxH = 1000, quality = 0.82) =>
+  new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) return reject(new Error('Please choose an image file.'));
+    if (file.size > 8 * 1024 * 1024) return reject(new Error('Image must be under 8MB.'));
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read that file.'));
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Could not read that image.'));
+      img.onload = () => {
+        const ratio = Math.min(maxW / img.width, maxH / img.height, 1);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * ratio));
+        canvas.height = Math.max(1, Math.round(img.height * ratio));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#171717';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        if (dataUrl.length > 900000) return reject(new Error('Image is too large. Please use a smaller photo.'));
+        resolve(dataUrl);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
 const instagramUrl = (value) => socialUrl(value, 'https://instagram.com/');
 const facebookUrl = (value) => socialUrl(value, 'https://facebook.com/');
 
@@ -669,7 +696,7 @@ export default function App() {
       {/* ====================================================================
           FLOATING ACTION BUTTONS (WHATSAPP + STICKY BOOK NOW)
       ==================================================================== */}
-      <div className="fixed bottom-20 right-6 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-3">
+      <div className="fixed bottom-10 right-6 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-3">
         <a
           href={whatsappHref(
             settings.whatsapp,
@@ -861,7 +888,7 @@ export default function App() {
                 className="text-[#A3A3A3] hover:text-[#C6A56B] flex items-center gap-1.5"
               >
                 <Lock className="w-3.5 h-3.5" />
-                <span>Powered by <a href="https://carthlogic.digital/" target="_blank" rel="noopener noreferrer" className="hover:text-[#C6A56B] transition-colors">CarthLogic</a></span>
+                <span>Studio Admin Dashboard</span>
               </button>
             </div>
           </div>
@@ -3253,6 +3280,19 @@ function AdminDashboardPage({
     }
   };
 
+  // Upload artist portrait from a file
+  const handlePortraitUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await fileToResizedDataUrl(file, 800, 1000, 0.82);
+      setArtistForm((prev) => ({ ...prev, portrait: dataUrl }));
+    } catch (err) {
+      triggerToast(err.message || 'Could not upload that image.', 'error');
+    }
+  };
+
   // Add Artist
   const handleAddArtist = async (e) => {
     e.preventDefault();
@@ -3657,13 +3697,30 @@ function AdminDashboardPage({
                 onChange={(e) => setArtistForm({ ...artistForm, specialties: e.target.value })}
                 className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-3 text-sm text-[#F5F5F0]"
               />
-              <input
-                type="text"
-                placeholder="Portrait Image URL (Unsplash)"
-                value={artistForm.portrait}
-                onChange={(e) => setArtistForm({ ...artistForm, portrait: e.target.value })}
-                className="w-full bg-[#0A0A0A] border border-white/15 px-3.5 py-3 text-sm text-[#F5F5F0]"
-              />
+              <div className="border border-white/15 bg-[#0A0A0A] p-3.5 flex items-center gap-4">
+                <div className="w-16 h-16 bg-[#171717] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                  {artistForm.portrait ? (
+                    <img src={artistForm.portrait} alt="Portrait preview" className="w-full h-full object-cover" />
+                  ) : (
+                    <span className="text-[10px] text-[#A3A3A3] text-center px-1">No photo</span>
+                  )}
+                </div>
+                <div className="flex flex-col gap-2 min-w-0">
+                  <label className="cursor-pointer inline-block bg-[#171717] border border-white/20 hover:border-[#C6A56B] text-[#F5F5F0] text-xs uppercase tracking-widest px-4 py-2 text-center">
+                    {artistForm.portrait ? 'Change Photo' : 'Upload Portrait Photo'}
+                    <input type="file" accept="image/*" onChange={handlePortraitUpload} className="hidden" />
+                  </label>
+                  {artistForm.portrait && (
+                    <button
+                      type="button"
+                      onClick={() => setArtistForm({ ...artistForm, portrait: '' })}
+                      className="text-xs text-[#A3A3A3] hover:text-red-400 text-left"
+                    >
+                      Remove photo
+                    </button>
+                  )}
+                </div>
+              </div>
               <textarea
                 rows={3}
                 placeholder="Artist Biography..."
