@@ -70,6 +70,24 @@ import {
 // ============================================================================
 // 3. MAIN APPLICATION COMPONENT
 // ============================================================================
+// ---- Contact helpers: build clickable links from the admin settings ----
+const phoneHref = (phone = '') => `tel:${String(phone).replace(/[^\d+]/g, '')}`;
+const mailHref = (email = '') => `mailto:${String(email).trim()}`;
+const whatsappHref = (number = '', text = '') =>
+  `https://wa.me/${String(number).replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+const mapsLink = (address = '') =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+const mapsEmbed = (address = '') =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=15&output=embed`;
+const socialUrl = (value = '', base) => {
+  const v = String(value).trim();
+  if (!v) return '';
+  if (/^https?:\/\//i.test(v)) return v;
+  return base + v.replace(/^@/, '').replace(/^\//, '');
+};
+const instagramUrl = (value) => socialUrl(value, 'https://instagram.com/');
+const facebookUrl = (value) => socialUrl(value, 'https://facebook.com/');
+
 export default function App() {
   // Auth & Firebase State
   const [user, setUser] = useState(null);
@@ -316,6 +334,8 @@ export default function App() {
       '@type': 'PostalAddress',
       streetAddress: settings.address
     },
+    openingHours: settings.hours,
+    sameAs: [instagramUrl(settings.instagram), facebookUrl(settings.facebook)].filter(Boolean),
     priceRange: '$$$'
   }), [settings]);
 
@@ -651,9 +671,10 @@ export default function App() {
       ==================================================================== */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-3">
         <a
-          href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(
+          href={whatsappHref(
+            settings.whatsapp,
             `Hello ${settings.studioName}, I would like to inquire about a custom tattoo session.`
-          )}`}
+          )}
           target="_blank"
           rel="noopener noreferrer"
           className="bg-[#171717] hover:bg-[#202020] text-[#F5F5F0] border border-white/15 hover:border-[#C6A56B] p-3.5 rounded-full shadow-2xl flex items-center gap-2 transition-all group"
@@ -741,24 +762,28 @@ export default function App() {
                 An architectural sanctuary dedicated to bespoke tattooing, fine art craftsmanship, and uncompromising medical-grade hygiene.
               </p>
               <div className="flex items-center gap-4 pt-2">
-                <a
-                  href={`https://instagram.com/${settings.instagram.replace('@', '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 border border-white/15 flex items-center justify-center text-[#F5F5F0] hover:border-[#C6A56B] hover:text-[#C6A56B] transition-colors"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a
-                  href={`https://facebook.com/${settings.facebook}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 border border-white/15 flex items-center justify-center text-[#F5F5F0] hover:border-[#C6A56B] hover:text-[#C6A56B] transition-colors"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
+                {settings.instagram && (
+                  <a
+                    href={instagramUrl(settings.instagram)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 border border-white/15 flex items-center justify-center text-[#F5F5F0] hover:border-[#C6A56B] hover:text-[#C6A56B] transition-colors"
+                    aria-label="Instagram"
+                  >
+                    <Instagram className="w-4 h-4" />
+                  </a>
+                )}
+                {settings.facebook && (
+                  <a
+                    href={facebookUrl(settings.facebook)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 border border-white/15 flex items-center justify-center text-[#F5F5F0] hover:border-[#C6A56B] hover:text-[#C6A56B] transition-colors"
+                    aria-label="Facebook"
+                  >
+                    <Facebook className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </div>
 
@@ -795,22 +820,36 @@ export default function App() {
             {/* Contact & Hours */}
             <div className="space-y-4 text-sm text-[#A3A3A3]">
               <h4 className="font-display text-xl tracking-wider text-[#F5F5F0] mb-5">Visit The Studio</h4>
-              <p className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#C6A56B] shrink-0 mt-1" />
-                <span>{settings.address}</span>
-              </p>
-              <p className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#C6A56B] shrink-0" />
-                <span>{settings.phone}</span>
-              </p>
-              <p className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#C6A56B] shrink-0" />
-                <span>{settings.email}</span>
-              </p>
-              <p className="flex items-start gap-3">
-                <Clock className="w-4 h-4 text-[#C6A56B] shrink-0 mt-1" />
-                <span>{settings.hours}</span>
-              </p>
+              {settings.address && (
+                <p className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#C6A56B] shrink-0 mt-1" />
+                  <a href={mapsLink(settings.address)} target="_blank" rel="noopener noreferrer" className="hover:text-[#C6A56B] transition-colors">
+                    {settings.address}
+                  </a>
+                </p>
+              )}
+              {settings.phone && (
+                <p className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-[#C6A56B] shrink-0" />
+                  <a href={phoneHref(settings.phone)} className="hover:text-[#C6A56B] transition-colors">
+                    {settings.phone}
+                  </a>
+                </p>
+              )}
+              {settings.email && (
+                <p className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-[#C6A56B] shrink-0" />
+                  <a href={mailHref(settings.email)} className="hover:text-[#C6A56B] transition-colors break-all">
+                    {settings.email}
+                  </a>
+                </p>
+              )}
+              {settings.hours && (
+                <p className="flex items-start gap-3">
+                  <Clock className="w-4 h-4 text-[#C6A56B] shrink-0 mt-1" />
+                  <span>{settings.hours}</span>
+                </p>
+              )}
             </div>
           </div>
 
@@ -1365,7 +1404,7 @@ function HomePage({ settings, services, portfolio, artists, testimonials, naviga
               </span>
             </div>
             <a
-              href={`https://instagram.com/${settings.instagram.replace('@', '')}`}
+              href={instagramUrl(settings.instagram)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs uppercase tracking-widest text-[#C6A56B] hover:underline"
@@ -2066,19 +2105,54 @@ function ContactPage({ settings, db, appId, triggerToast, navigateTo }) {
                 <h3 className="font-display text-2xl text-[#F5F5F0] mb-1">STUDIO ADDRESS</h3>
                 <p className="text-sm text-[#A3A3A3] flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#C6A56B] shrink-0 mt-1" />
-                  <span>{settings.address}</span>
+                  <a href={mapsLink(settings.address)} target="_blank" rel="noopener noreferrer" className="hover:text-[#C6A56B] transition-colors">
+                    {settings.address}
+                  </a>
                 </p>
               </div>
-              <div>
+              <div className="space-y-1.5">
                 <h3 className="font-display text-2xl text-[#F5F5F0] mb-1">DIRECT CONTACT</h3>
-                <p className="text-sm text-[#A3A3A3] flex items-center gap-2.5 mb-1">
-                  <Phone className="w-4 h-4 text-[#C6A56B]" />
-                  <span>{settings.phone}</span>
-                </p>
-                <p className="text-sm text-[#A3A3A3] flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#C6A56B]" />
-                  <span>{settings.email}</span>
-                </p>
+                {settings.phone && (
+                  <p className="text-sm text-[#A3A3A3] flex items-center gap-2.5">
+                    <Phone className="w-4 h-4 text-[#C6A56B]" />
+                    <a href={phoneHref(settings.phone)} className="hover:text-[#C6A56B] transition-colors">{settings.phone}</a>
+                  </p>
+                )}
+                {settings.email && (
+                  <p className="text-sm text-[#A3A3A3] flex items-center gap-2.5">
+                    <Mail className="w-4 h-4 text-[#C6A56B]" />
+                    <a href={mailHref(settings.email)} className="hover:text-[#C6A56B] transition-colors break-all">{settings.email}</a>
+                  </p>
+                )}
+                {settings.whatsapp && (
+                  <p className="text-sm text-[#A3A3A3] flex items-center gap-2.5">
+                    <MessageCircle className="w-4 h-4 text-[#C6A56B]" />
+                    <a
+                      href={whatsappHref(settings.whatsapp, `Hello ${settings.studioName}, I would like to inquire about a custom tattoo session.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#C6A56B] transition-colors"
+                    >
+                      Message us on WhatsApp
+                    </a>
+                  </p>
+                )}
+                {settings.instagram && (
+                  <p className="text-sm text-[#A3A3A3] flex items-center gap-2.5">
+                    <Instagram className="w-4 h-4 text-[#C6A56B]" />
+                    <a href={instagramUrl(settings.instagram)} target="_blank" rel="noopener noreferrer" className="hover:text-[#C6A56B] transition-colors">
+                      {settings.instagram}
+                    </a>
+                  </p>
+                )}
+                {settings.facebook && (
+                  <p className="text-sm text-[#A3A3A3] flex items-center gap-2.5">
+                    <Facebook className="w-4 h-4 text-[#C6A56B]" />
+                    <a href={facebookUrl(settings.facebook)} target="_blank" rel="noopener noreferrer" className="hover:text-[#C6A56B] transition-colors">
+                      {settings.facebook}
+                    </a>
+                  </p>
+                )}
               </div>
               <div>
                 <h3 className="font-display text-2xl text-[#F5F5F0] mb-1">OPERATING HOURS</h3>
@@ -2092,8 +2166,10 @@ function ContactPage({ settings, db, appId, triggerToast, navigateTo }) {
             {/* Interactive Dark-Styled Google Maps Embed */}
             <div className="bg-[#171717] border border-white/10 overflow-hidden h-64 relative">
               <iframe
+                key={settings.address}
                 title="Studio Location Map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=-74.0059%2C40.7195%2C-73.9965%2C40.7255&layer=mapnik&marker=40.7225%2C-74.0012"
+                src={mapsEmbed(settings.address)}
+                loading="lazy"
                 className="w-full h-full filter invert hue-rotate-180 contrast-90 opacity-85"
               />
             </div>
