@@ -5,7 +5,7 @@ export const DEFAULT_SETTINGS = {
   showBrandText: true,
   tagline: 'ART THAT LIVES WITH YOU.',
   subTagline: 'Custom tattoos. Exceptional artistry. Personal stories turned into timeless ink.',
-  address: '418 Mercer Street, Suite 3B, SoHo, New York, NY 10013',
+  address: '418 Mercer Street, Suite 3B, SoHo, Olongapo City, Zambales, 2200',
   phone: '+1 (212) 555-0194',
   whatsapp: '12125550194',
   email: 'concierge@goodfellastattoo.com',
@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS = {
   instagram: '@goodfellastattoo.nyc',
   facebook: 'GoodFellasTattooStudioNYC',
   trustStatement: 'PH Dept. of Health Certified • Single-Use Medical Grade Needles • Private Suites',
-  seoTitle: 'GoodFellas Tattoo Studio | Luxury Custom Tattoo Studio in SoHo, NYC',
+  seoTitle: 'GoodFellas Tattoo Studio | Luxury Custom Tattoo Studio in Olongapo City, Zambales',
   seoDescription: 'Premier luxury tattoo studio specializing in custom black & grey realism, fine line, Japanese Irezumi, and bespoke geometric tattoos.'
 };
 
