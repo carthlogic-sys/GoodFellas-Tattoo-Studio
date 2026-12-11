@@ -867,7 +867,7 @@ function HomePage({ settings, services, portfolio, artists, testimonials, naviga
             {/* Location & Trust Pill */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#171717]/90 border border-[#C6A56B]/40 text-xs uppercase tracking-[0.22em] text-[#C6A56B]">
               <MapPin className="w-3.5 h-3.5" />
-              <span>SoHo, New York • Private Appointment Atelier</span>
+              <span>Olongapo City, Zambales • Private Appointment</span>
             </div>
 
             {/* Bold Display Headline */}
