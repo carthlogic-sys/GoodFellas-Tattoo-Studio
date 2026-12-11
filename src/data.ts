@@ -1,11 +1,7 @@
 export const DEFAULT_SETTINGS = {
-<<<<<<< Updated upstream
-  studioName: 'GOODFELLAS TATTOO STUDIO',
-=======
   studioName: 'GoodFellas Tattoo Studio',
   logo: '',
   showBrandText: true,
->>>>>>> Stashed changes
   tagline: 'ART THAT LIVES WITH YOU.',
   subTagline: 'Custom tattoos. Exceptional artistry. Personal stories turned into timeless ink.',
   address: '418 Mercer Street, Suite 3B, SoHo, New York, NY 10013',
