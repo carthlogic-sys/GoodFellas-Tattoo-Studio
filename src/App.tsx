@@ -669,7 +669,7 @@ export default function App() {
       {/* ====================================================================
           FLOATING ACTION BUTTONS (WHATSAPP + STICKY BOOK NOW)
       ==================================================================== */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-3">
+      <div className="fixed bottom-10 right-6 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-3">
         <a
           href={whatsappHref(
             settings.whatsapp,
